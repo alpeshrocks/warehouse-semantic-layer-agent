@@ -1,0 +1,48 @@
+{
+ "strict_tolerance": 1e-06,
+ "strict": {
+  "raw": {
+   "usual": 4,
+   "strict": 4,
+   "only_near": []
+  },
+  "profile": {
+   "usual": 21,
+   "strict": 20,
+   "only_near": [
+    "Q33"
+   ]
+  },
+  "agent": {
+   "usual": 11,
+   "strict": 10,
+   "only_near": [
+    "Q09"
+   ]
+  },
+  "agent-defs": {
+   "usual": 9,
+   "strict": 9,
+   "only_near": []
+  },
+  "handmade": {
+   "usual": 31,
+   "strict": 31,
+   "only_near": []
+  }
+ },
+ "corrected": [
+  {
+   "arm": "agent",
+   "usual": 24,
+   "strict": 20,
+   "rules": 13
+  },
+  {
+   "arm": "agent-defs",
+   "usual": 22,
+   "strict": 18,
+   "rules": 12
+  }
+ ]
+}

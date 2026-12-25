@@ -1,0 +1,280 @@
+{
+ "warehouse": "practice",
+ "model": "qwen2.5-coder",
+ "proposal": {
+  "source": "agent",
+  "tables": [
+   {
+    "table": "raw_exchange",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "currency",
+       "value": "CHF"
+      },
+      "linked_rows_too": false
+     },
+     {
+      "where": {
+       "column": "currency",
+       "value": "EUR"
+      },
+      "linked_rows_too": false
+     },
+     {
+      "where": {
+       "column": "currency",
+       "value": "SEK"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_invoice_lines",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_invoices",
+    "keep_latest": {
+     "key": "invoice_id",
+     "latest_by": "synced_at"
+    },
+    "exclusions": [
+     {
+      "where": {
+       "column": "state",
+       "value": "draft"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_visits",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "reason",
+       "value": "complaint"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [],
+    "durations": [
+     {
+      "name": "visit_duration",
+      "start": "arrived_at",
+      "end": "left_at"
+     }
+    ]
+   },
+   {
+    "table": "raw_accounts",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "region",
+       "value": "north west"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_services",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   }
+  ],
+  "money": [
+   {
+    "table": "raw_invoice_lines",
+    "column": "rate_cents",
+    "in_cents": true,
+    "currency": "leave",
+    "conversion": null
+   },
+   {
+    "table": "raw_services",
+    "column": "pay_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   }
+  ],
+  "amounts": [
+   {
+    "name": "service_cost_eur",
+    "table": "raw_invoice_lines",
+    "quantity": "hours",
+    "money_table": "raw_services",
+    "money": "pay_cents"
+   }
+  ],
+  "rollups": [
+   {
+    "child": "raw_invoice_lines",
+    "parent": "raw_invoices"
+   },
+   {
+    "child": "raw_invoice_lines",
+    "parent": "raw_services"
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Electrical Services Revenue",
+    "table": "raw_services",
+    "add": "service_cost_eur",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "team",
+     "value": "electrical"
+    }
+   },
+   {
+    "name": "Average Service Cost per Invoice",
+    "table": "raw_invoice_lines",
+    "add": "service_cost_eur",
+    "subtract": null,
+    "per_row": true,
+    "where": {
+     "column": "state",
+     "value": "paid"
+    }
+   },
+   {
+    "name": "Total Plumbing Services Revenue",
+    "table": "raw_services",
+    "add": "service_cost_eur",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "team",
+     "value": "plumbing"
+    }
+   }
+  ]
+ },
+ "model_calls": 14,
+ "repair_rounds": 3,
+ "first_problems": [
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region SE is mapped to 'region = South East', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region MID is mapped to 'region = Midlands', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region NW is mapped to 'region = North West', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Boiler check is mapped to 'service_id = 1', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Leak repair is mapped to 'service_id = 2', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Rewiring is mapped to 'service_id = 3', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Survey is mapped to 'service_id = 4', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  }
+ ],
+ "unresolved": [
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region SE is mapped to 'region = South East', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region MID is mapped to 'region = Midlands', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_accounts",
+   "message": "region NW is mapped to 'region = North West', which is not a full spelling in the data. Those are: Midlands, South East, North West, north west",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Boiler check is mapped to 'service_id = 1', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Leak repair is mapped to 'service_id = 2', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Rewiring is mapped to 'service_id = 3', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  },
+  {
+   "code": "UNKNOWN_SPELLING",
+   "section": "table:raw_services",
+   "message": "title Survey is mapped to 'service_id = 4', which is not a full spelling in the data. Those are: Boiler check, Leak repair, Rewiring, Survey",
+   "expected": null,
+   "found": null
+  }
+ ]
+}

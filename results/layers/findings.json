@@ -1,0 +1,535 @@
+{
+ "tables": [
+  {
+   "name": "raw_customers",
+   "rows": 400,
+   "columns": [
+    {
+     "name": "customer_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 400,
+     "low": "1",
+     "high": "400",
+     "values": {}
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 400,
+     "low": "Customer 001",
+     "high": "Customer 400",
+     "values": {}
+    },
+    {
+     "name": "country",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 9,
+     "low": "DE",
+     "high": "United States",
+     "values": {
+      "US": 75,
+      "United States": 68,
+      "USA": 64,
+      "DE": 43,
+      "United Kingdom": 39,
+      "Germany": 35,
+      "UK": 33,
+      "Japan": 26,
+      "JP": 17
+     }
+    },
+    {
+     "name": "segment",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 2,
+     "low": "business",
+     "high": "consumer",
+     "values": {
+      "consumer": 299,
+      "business": 101
+     }
+    },
+    {
+     "name": "signed_up_on",
+     "type": "DATE",
+     "nulls": 0,
+     "distinct": 315,
+     "low": "2024-06-15",
+     "high": "2026-11-01",
+     "values": {}
+    },
+    {
+     "name": "is_test",
+     "type": "BOOLEAN",
+     "nulls": 0,
+     "distinct": 2,
+     "low": "False",
+     "high": "True",
+     "values": {
+      "false": 390,
+      "true": 10
+     }
+    }
+   ],
+   "key": [
+    "customer_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_fx_rates",
+   "rows": 72,
+   "columns": [
+    {
+     "name": "currency",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "EUR",
+     "high": "USD",
+     "values": {
+      "EUR": 24,
+      "GBP": 24,
+      "USD": 24
+     }
+    },
+    {
+     "name": "month",
+     "type": "DATE",
+     "nulls": 0,
+     "distinct": 24,
+     "low": "2025-01-01",
+     "high": "2026-12-01",
+     "values": {}
+    },
+    {
+     "name": "usd_per_unit",
+     "type": "DOUBLE",
+     "nulls": 0,
+     "distinct": 49,
+     "low": "1.0",
+     "high": "1.3154",
+     "values": {}
+    }
+   ],
+   "key": [
+    "currency",
+    "month"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_order_items",
+   "rows": 5208,
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 3000,
+     "low": "1",
+     "high": "3000",
+     "values": {}
+    },
+    {
+     "name": "product_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "1",
+     "high": "8",
+     "values": {}
+    },
+    {
+     "name": "quantity",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "1",
+     "high": "3",
+     "values": {}
+    },
+    {
+     "name": "unit_price_cents",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 24,
+     "low": "1496",
+     "high": "12900",
+     "values": {}
+    }
+   ],
+   "key": [
+    "order_id",
+    "product_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_orders",
+   "rows": 3207,
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 3000,
+     "low": "1",
+     "high": "3000",
+     "values": {}
+    },
+    {
+     "name": "customer_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 399,
+     "low": "1",
+     "high": "400",
+     "values": {}
+    },
+    {
+     "name": "ordered_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 2996,
+     "low": "2025-01-01 15:40:00",
+     "high": "2026-12-31 23:04:00",
+     "values": {}
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "cancelled",
+     "high": "refunded",
+     "values": {
+      "completed": 2578,
+      "cancelled": 221,
+      "pending": 207,
+      "refunded": 201
+     }
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "EUR",
+     "high": "USD",
+     "values": {
+      "USD": 1958,
+      "EUR": 663,
+      "GBP": 586
+     }
+    },
+    {
+     "name": "channel",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "mobile",
+     "high": "web",
+     "values": {
+      "web": 1571,
+      "mobile": 1235,
+      "partner": 401
+     }
+    },
+    {
+     "name": "loaded_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 3201,
+     "low": "2025-01-01 17:40:00",
+     "high": "2027-01-01 01:04:00",
+     "values": {}
+    }
+   ],
+   "key": [
+    "order_id"
+   ],
+   "duplicates": {
+    "key": "order_id",
+    "latest_by": "loaded_at",
+    "extra_rows": 207,
+    "ids_affected": 207,
+    "also_differs": [
+     "status"
+    ],
+    "vanishing_values": {
+     "status": [
+      "pending"
+     ]
+    }
+   }
+  },
+  {
+   "name": "raw_products",
+   "rows": 8,
+   "columns": [
+    {
+     "name": "product_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "1",
+     "high": "8",
+     "values": {}
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "Camp Stove",
+     "high": "Wool Socks",
+     "values": {
+      "Camp Stove": 1,
+      "City Tote": 1,
+      "Headlamp": 1,
+      "Merino Tee": 1,
+      "Rain Shell": 1,
+      "Trail Backpack": 1,
+      "Water Filter": 1,
+      "Wool Socks": 1
+     }
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "Bags",
+     "high": "Gear",
+     "values": {
+      "Clothing": 3,
+      "Gear": 3,
+      "Bags": 2
+     }
+    },
+    {
+     "name": "price_cents",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "1900",
+     "high": "12900",
+     "values": {}
+    },
+    {
+     "name": "cost_cents",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "600",
+     "high": "6100",
+     "values": {}
+    }
+   ],
+   "key": [
+    "product_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_tickets",
+   "rows": 700,
+   "columns": [
+    {
+     "name": "ticket_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 700,
+     "low": "1",
+     "high": "700",
+     "values": {}
+    },
+    {
+     "name": "customer_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 327,
+     "low": "1",
+     "high": "400",
+     "values": {}
+    },
+    {
+     "name": "opened_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 700,
+     "low": "2025-01-02 22:43:00",
+     "high": "2026-12-31 22:29:00",
+     "values": {}
+    },
+    {
+     "name": "closed_at",
+     "type": "TIMESTAMP",
+     "nulls": 69,
+     "distinct": 631,
+     "low": "2025-01-04 02:43:00",
+     "high": "2027-01-05 15:29:00",
+     "values": {}
+    },
+    {
+     "name": "topic",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "billing",
+     "high": "returns",
+     "values": {
+      "delivery": 254,
+      "returns": 215,
+      "product": 117,
+      "billing": 114
+     }
+    }
+   ],
+   "key": [
+    "ticket_id"
+   ],
+   "duplicates": null
+  }
+ ],
+ "links": [
+  {
+   "child": "raw_orders",
+   "parent": "raw_customers",
+   "column": "customer_id",
+   "parent_column": "customer_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_tickets",
+   "parent": "raw_customers",
+   "column": "customer_id",
+   "parent_column": "customer_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_order_items",
+   "parent": "raw_orders",
+   "column": "order_id",
+   "parent_column": "order_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_order_items",
+   "parent": "raw_products",
+   "column": "product_id",
+   "parent_column": "product_id",
+   "orphans": 0
+  }
+ ],
+ "variants": [
+  {
+   "table": "raw_customers",
+   "column": "country",
+   "value": "US",
+   "rows": 75,
+   "means": "United States",
+   "why": "its letters appear in order in United States"
+  },
+  {
+   "table": "raw_customers",
+   "column": "country",
+   "value": "USA",
+   "rows": 64,
+   "means": "United States",
+   "why": "its letters appear in order in United States"
+  },
+  {
+   "table": "raw_customers",
+   "column": "country",
+   "value": "DE",
+   "rows": 43,
+   "means": "",
+   "why": "looks like a code in a column of full names, and no spelling rule explains it"
+  },
+  {
+   "table": "raw_customers",
+   "column": "country",
+   "value": "UK",
+   "rows": 33,
+   "means": "United Kingdom",
+   "why": "its letters appear in order in United Kingdom"
+  },
+  {
+   "table": "raw_customers",
+   "column": "country",
+   "value": "JP",
+   "rows": 17,
+   "means": "Japan",
+   "why": "its letters appear in order in Japan"
+  }
+ ],
+ "rates": {
+  "table": "raw_fx_rates",
+  "currency": "currency",
+  "period": "month",
+  "rate": "usd_per_unit",
+  "grain": "month",
+  "base": "USD"
+ },
+ "currencies": [
+  {
+   "table": "raw_orders",
+   "column": "currency",
+   "currencies": {
+    "USD": 1958,
+    "EUR": 663,
+    "GBP": 586
+   },
+   "dates": [
+    "ordered_at",
+    "loaded_at"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "table": "raw_order_items",
+   "column": "unit_price_cents",
+   "in_cents": true,
+   "currency_from": "raw_orders",
+   "note": ""
+  },
+  {
+   "table": "raw_products",
+   "column": "price_cents",
+   "in_cents": true,
+   "currency_from": "",
+   "note": "equals raw_order_items.unit_price_cents on 100% of USD rows"
+  },
+  {
+   "table": "raw_products",
+   "column": "cost_cents",
+   "in_cents": true,
+   "currency_from": "",
+   "note": ""
+  }
+ ],
+ "test_rows": [
+  {
+   "table": "raw_customers",
+   "column": "is_test",
+   "value": "true",
+   "rows": 10,
+   "why": "the flag is_test is set"
+  }
+ ],
+ "time_pairs": [
+  {
+   "table": "raw_tickets",
+   "start": "opened_at",
+   "end": "closed_at",
+   "open_rows": 69
+  }
+ ]
+}

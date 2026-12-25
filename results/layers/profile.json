@@ -1,0 +1,150 @@
+{
+ "warehouse": "shop",
+ "model": "none",
+ "proposal": {
+  "source": "profile",
+  "tables": [
+   {
+    "table": "raw_customers",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "is_test",
+       "value": "true"
+      },
+      "linked_rows_too": true
+     }
+    ],
+    "synonyms": [
+     {
+      "column": "country",
+      "value": "US",
+      "means": "United States"
+     },
+     {
+      "column": "country",
+      "value": "USA",
+      "means": "United States"
+     },
+     {
+      "column": "country",
+      "value": "UK",
+      "means": "United Kingdom"
+     },
+     {
+      "column": "country",
+      "value": "JP",
+      "means": "Japan"
+     }
+    ],
+    "durations": []
+   },
+   {
+    "table": "raw_fx_rates",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_order_items",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_orders",
+    "keep_latest": {
+     "key": "order_id",
+     "latest_by": "loaded_at"
+    },
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_products",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_tickets",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": [
+     {
+      "name": "hours_opened_to_closed",
+      "start": "opened_at",
+      "end": "closed_at"
+     }
+    ]
+   }
+  ],
+  "money": [
+   {
+    "table": "raw_order_items",
+    "column": "unit_price_cents",
+    "in_cents": true,
+    "currency": "convert",
+    "conversion": {
+     "currency_table": "raw_orders",
+     "currency": "currency",
+     "date": "ordered_at"
+    }
+   },
+   {
+    "table": "raw_products",
+    "column": "price_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   },
+   {
+    "table": "raw_products",
+    "column": "cost_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   }
+  ],
+  "amounts": [
+   {
+    "name": "total_unit_price_usd",
+    "table": "raw_order_items",
+    "quantity": "quantity",
+    "money_table": "raw_order_items",
+    "money": "unit_price_cents"
+   },
+   {
+    "name": "total_price_usd",
+    "table": "raw_order_items",
+    "quantity": "quantity",
+    "money_table": "raw_products",
+    "money": "price_cents"
+   },
+   {
+    "name": "total_cost_usd",
+    "table": "raw_order_items",
+    "quantity": "quantity",
+    "money_table": "raw_products",
+    "money": "cost_cents"
+   }
+  ],
+  "rollups": [
+   {
+    "child": "raw_order_items",
+    "parent": "raw_orders"
+   }
+  ],
+  "metrics": []
+ },
+ "model_calls": 0,
+ "repair_rounds": 0,
+ "first_problems": [],
+ "unresolved": []
+}

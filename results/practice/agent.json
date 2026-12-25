@@ -1,0 +1,176 @@
+{
+ "warehouse": "practice",
+ "model": "qwen2.5-coder",
+ "proposal": {
+  "source": "agent",
+  "tables": [
+   {
+    "table": "raw_accounts",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "internal",
+       "value": "true"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [
+     {
+      "column": "region",
+      "value": "SE",
+      "means": "South East"
+     },
+     {
+      "column": "region",
+      "value": "MID",
+      "means": "Midlands"
+     },
+     {
+      "column": "region",
+      "value": "NW",
+      "means": "North West"
+     },
+     {
+      "column": "region",
+      "value": "north west",
+      "means": "North West"
+     }
+    ],
+    "durations": []
+   },
+   {
+    "table": "raw_exchange",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_invoice_lines",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_invoices",
+    "keep_latest": {
+     "key": "invoice_id",
+     "latest_by": "synced_at"
+    },
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_services",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_visits",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": [
+     {
+      "name": "visit_duration_hours",
+      "start": "arrived_at",
+      "end": "left_at"
+     }
+    ]
+   }
+  ],
+  "money": [
+   {
+    "table": "raw_invoice_lines",
+    "column": "rate_cents",
+    "in_cents": true,
+    "currency": "convert",
+    "conversion": {
+     "currency_table": "raw_invoices",
+     "currency": "currency",
+     "date": "issued_at"
+    }
+   },
+   {
+    "table": "raw_services",
+    "column": "pay_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   }
+  ],
+  "amounts": [
+   {
+    "name": "invoice_line_total_eur",
+    "table": "raw_invoice_lines",
+    "quantity": "hours",
+    "money_table": "raw_invoice_lines",
+    "money": "rate_cents"
+   },
+   {
+    "name": "service_cost_eur",
+    "table": "raw_invoice_lines",
+    "quantity": "hours",
+    "money_table": "raw_services",
+    "money": "pay_cents"
+   }
+  ],
+  "rollups": [],
+  "metrics": [
+   {
+    "name": "Average Paid Invoice Line Total EUR",
+    "table": "raw_invoice_lines",
+    "add": "invoice_line_total_eur",
+    "subtract": null,
+    "per_row": true,
+    "where": {
+     "column": "state",
+     "value": "paid"
+    }
+   },
+   {
+    "name": "Total Service Cost in EUR",
+    "table": "raw_invoice_lines",
+    "add": "service_cost_eur",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "currency",
+     "value": "EUR"
+    }
+   },
+   {
+    "name": "Average Plumbing Invoice Line Total EUR",
+    "table": "raw_invoice_lines",
+    "add": "invoice_line_total_eur",
+    "subtract": null,
+    "per_row": true,
+    "where": {
+     "column": "team",
+     "value": "plumbing"
+    }
+   },
+   {
+    "name": "Total Service Cost for Surveys",
+    "table": "raw_invoice_lines",
+    "add": "service_cost_eur",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "title",
+     "value": "Survey"
+    }
+   }
+  ]
+ },
+ "model_calls": 6,
+ "repair_rounds": 0,
+ "first_problems": [],
+ "unresolved": []
+}

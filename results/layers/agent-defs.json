@@ -1,0 +1,193 @@
+{
+ "warehouse": "shop",
+ "model": "qwen2.5-coder",
+ "proposal": {
+  "source": "agent with definitions",
+  "tables": [
+   {
+    "table": "raw_customers",
+    "keep_latest": null,
+    "exclusions": [
+     {
+      "where": {
+       "column": "is_test",
+       "value": "true"
+      },
+      "linked_rows_too": false
+     }
+    ],
+    "synonyms": [
+     {
+      "column": "country",
+      "value": "US",
+      "means": "United States"
+     },
+     {
+      "column": "country",
+      "value": "USA",
+      "means": "United States"
+     },
+     {
+      "column": "country",
+      "value": "DE",
+      "means": "Germany"
+     },
+     {
+      "column": "country",
+      "value": "UK",
+      "means": "United Kingdom"
+     },
+     {
+      "column": "country",
+      "value": "JP",
+      "means": "Japan"
+     }
+    ],
+    "durations": []
+   },
+   {
+    "table": "raw_fx_rates",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_order_items",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_orders",
+    "keep_latest": {
+     "key": "order_id",
+     "latest_by": "loaded_at"
+    },
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_products",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": []
+   },
+   {
+    "table": "raw_tickets",
+    "keep_latest": null,
+    "exclusions": [],
+    "synonyms": [],
+    "durations": [
+     {
+      "name": "ticket_duration_hours",
+      "start": "opened_at",
+      "end": "closed_at"
+     }
+    ]
+   }
+  ],
+  "money": [
+   {
+    "table": "raw_order_items",
+    "column": "unit_price_cents",
+    "in_cents": true,
+    "currency": "leave",
+    "conversion": null
+   },
+   {
+    "table": "raw_products",
+    "column": "price_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   },
+   {
+    "table": "raw_products",
+    "column": "cost_cents",
+    "in_cents": true,
+    "currency": "already_base",
+    "conversion": null
+   }
+  ],
+  "amounts": [
+   {
+    "name": "revenue_per_item",
+    "table": "raw_order_items",
+    "quantity": "quantity",
+    "money_table": "raw_products",
+    "money": "price_cents"
+   }
+  ],
+  "rollups": [],
+  "metrics": [
+   {
+    "name": "Average Revenue Per Item",
+    "table": "raw_order_items",
+    "add": "revenue_per_item",
+    "subtract": null,
+    "per_row": true,
+    "where": {
+     "column": "status",
+     "value": "completed"
+    }
+   },
+   {
+    "name": "Total Revenue",
+    "table": "raw_order_items",
+    "add": "revenue_per_item",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "status",
+     "value": "completed"
+    }
+   },
+   {
+    "name": "Profit",
+    "table": "raw_order_items",
+    "add": "revenue_per_item",
+    "subtract": null,
+    "per_row": false,
+    "where": {
+     "column": "status",
+     "value": "completed"
+    }
+   },
+   {
+    "name": "Average Order Value",
+    "table": "raw_order_items",
+    "add": "revenue_per_item",
+    "subtract": null,
+    "per_row": true,
+    "where": {
+     "column": "status",
+     "value": "completed"
+    }
+   }
+  ]
+ },
+ "model_calls": 12,
+ "repair_rounds": 3,
+ "first_problems": [
+  {
+   "code": "NO_RATE",
+   "section": "money",
+   "message": "1 rows of unit_price_usd found no exchange rate at loaded_at",
+   "expected": 0.0,
+   "found": 1.0
+  }
+ ],
+ "unresolved": [
+  {
+   "code": "NO_RATE",
+   "section": "money",
+   "message": "1 rows of unit_price_usd found no exchange rate at loaded_at",
+   "expected": 0.0,
+   "found": 1.0
+  }
+ ]
+}

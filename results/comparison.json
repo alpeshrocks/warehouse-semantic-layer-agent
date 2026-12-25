@@ -1,0 +1,797 @@
+[
+ {
+  "arm": "profile",
+  "rules": [
+   {
+    "rule": "Each order appears once",
+    "verdict": "recovered",
+    "detail": "0 repeated rows (207 in the raw table)",
+    "basis": "measured"
+   },
+   {
+    "rule": "The latest load of an order wins",
+    "verdict": "recovered",
+    "detail": "0 orders have an out-of-date status row",
+    "basis": "measured"
+   },
+   {
+    "rule": "Test customers are left out",
+    "verdict": "recovered",
+    "detail": "all 10 test rows removed",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of orders",
+    "verdict": "recovered",
+    "detail": "all 79 test rows removed",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of tickets",
+    "verdict": "recovered",
+    "detail": "all 19 test rows removed",
+    "basis": "convention"
+   },
+   {
+    "rule": "DE means Germany",
+    "verdict": "missed",
+    "detail": "shown as DE",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "JP means Japan",
+    "verdict": "recovered",
+    "detail": "shown as Japan",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "UK means United Kingdom",
+    "verdict": "recovered",
+    "detail": "shown as United Kingdom",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "US means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "USA means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "Line revenue in dollars, at the order month's rate",
+    "verdict": "recovered",
+    "detail": "total_unit_price_usd agrees on 100.0% of rows",
+    "basis": "convention"
+   },
+   {
+    "rule": "Line cost is in dollars already",
+    "verdict": "recovered",
+    "detail": "total_cost_usd agrees on 100.0% of rows",
+    "basis": "policy"
+   },
+   {
+    "rule": "Order totals of revenue",
+    "verdict": "recovered",
+    "detail": "total_unit_price_usd agrees on 100.0% of rows",
+    "basis": "convention"
+   },
+   {
+    "rule": "Order totals of cost",
+    "verdict": "recovered",
+    "detail": "total_cost_usd agrees on 100.0% of rows",
+    "basis": "policy"
+   },
+   {
+    "rule": "Hours to close a ticket",
+    "verdict": "recovered",
+    "detail": "hours_opened_to_closed agrees on 100.0% of rows",
+    "basis": "measured"
+   },
+   {
+    "rule": "Revenue counts completed orders only",
+    "verdict": "missed",
+    "detail": "not defined; hand-made value 444,605.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Profit is revenue minus cost on completed orders",
+    "verdict": "missed",
+    "detail": "not defined; hand-made value 251,313.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Average order value is per completed order",
+    "verdict": "missed",
+    "detail": "not defined; hand-made value 176.99",
+    "basis": "policy"
+   }
+  ],
+  "columns": [
+   {
+    "view": "customers",
+    "column": "name",
+    "best": "name",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "country",
+    "best": "country",
+    "agreement": 0.8923
+   },
+   {
+    "view": "customers",
+    "column": "segment",
+    "best": "segment",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "signed_up_on",
+    "best": "signed_up_on",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "units",
+    "best": "total_quantity",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "revenue_usd",
+    "best": "total_unit_price_usd",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "cost_usd",
+    "best": "total_cost_usd",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "product",
+    "best": "product_name",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "category",
+    "best": "category",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "quantity",
+    "best": "quantity",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "revenue_usd",
+    "best": "total_unit_price_usd",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "cost_usd",
+    "best": "total_cost_usd",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "opened_on",
+    "best": "opened_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "topic",
+    "best": "topic",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "hours_to_close",
+    "best": "hours_opened_to_closed",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "is_closed",
+    "best": "none",
+    "agreement": 0.0
+   }
+  ]
+ },
+ {
+  "arm": "agent",
+  "rules": [
+   {
+    "rule": "Each order appears once",
+    "verdict": "recovered",
+    "detail": "0 repeated rows (207 in the raw table)",
+    "basis": "measured"
+   },
+   {
+    "rule": "The latest load of an order wins",
+    "verdict": "recovered",
+    "detail": "0 orders have an out-of-date status row",
+    "basis": "measured"
+   },
+   {
+    "rule": "Test customers are left out",
+    "verdict": "recovered",
+    "detail": "all 10 test rows removed",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of orders",
+    "verdict": "missed",
+    "detail": "79 of 79 test rows still there",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of tickets",
+    "verdict": "missed",
+    "detail": "19 of 19 test rows still there",
+    "basis": "convention"
+   },
+   {
+    "rule": "DE means Germany",
+    "verdict": "recovered",
+    "detail": "shown as Germany",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "JP means Japan",
+    "verdict": "recovered",
+    "detail": "shown as Japan",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "UK means United Kingdom",
+    "verdict": "recovered",
+    "detail": "shown as United Kingdom",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "US means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "USA means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "Line revenue in dollars, at the order month's rate",
+    "verdict": "wrong",
+    "detail": "revenue_per_item_usd agrees on 61.7% of rows",
+    "basis": "convention"
+   },
+   {
+    "rule": "Line cost is in dollars already",
+    "verdict": "recovered",
+    "detail": "cost_per_item_usd agrees on 100.0% of rows",
+    "basis": "policy"
+   },
+   {
+    "rule": "Order totals of revenue",
+    "verdict": "missed",
+    "detail": "no column comes close",
+    "basis": "convention"
+   },
+   {
+    "rule": "Order totals of cost",
+    "verdict": "missed",
+    "detail": "no column comes close",
+    "basis": "policy"
+   },
+   {
+    "rule": "Hours to close a ticket",
+    "verdict": "recovered",
+    "detail": "ticket_duration_hours agrees on 100.0% of rows",
+    "basis": "measured"
+   },
+   {
+    "rule": "Revenue counts completed orders only",
+    "verdict": "wrong",
+    "detail": "Total Revenue = 456,682.00, Average Cost Per Item = 44.50, Refunded Revenue = 34,325.00; hand-made value 444,605.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Profit is revenue minus cost on completed orders",
+    "verdict": "wrong",
+    "detail": "Gross Profit = 258,260.00; hand-made value 251,313.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Average order value is per completed order",
+    "verdict": "missed",
+    "detail": "not defined; hand-made value 176.99",
+    "basis": "policy"
+   }
+  ],
+  "columns": [
+   {
+    "view": "customers",
+    "column": "name",
+    "best": "name",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "country",
+    "best": "country",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "segment",
+    "best": "segment",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "signed_up_on",
+    "best": "signed_up_on",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "units",
+    "best": "customer_id",
+    "agreement": 0.0024
+   },
+   {
+    "view": "orders",
+    "column": "revenue_usd",
+    "best": "customer_id",
+    "agreement": 0.0014
+   },
+   {
+    "view": "orders",
+    "column": "cost_usd",
+    "best": "customer_id",
+    "agreement": 0.0034
+   },
+   {
+    "view": "order_lines",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "product",
+    "best": "product_name",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "category",
+    "best": "category",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "quantity",
+    "best": "quantity",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "revenue_usd",
+    "best": "revenue_per_item_usd",
+    "agreement": 0.6169
+   },
+   {
+    "view": "order_lines",
+    "column": "cost_usd",
+    "best": "cost_per_item_usd",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "opened_on",
+    "best": "opened_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "topic",
+    "best": "topic",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "hours_to_close",
+    "best": "ticket_duration_hours",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "is_closed",
+    "best": "none",
+    "agreement": 0.0
+   }
+  ]
+ },
+ {
+  "arm": "agent-defs",
+  "rules": [
+   {
+    "rule": "Each order appears once",
+    "verdict": "recovered",
+    "detail": "0 repeated rows (207 in the raw table)",
+    "basis": "measured"
+   },
+   {
+    "rule": "The latest load of an order wins",
+    "verdict": "recovered",
+    "detail": "0 orders have an out-of-date status row",
+    "basis": "measured"
+   },
+   {
+    "rule": "Test customers are left out",
+    "verdict": "recovered",
+    "detail": "all 10 test rows removed",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of orders",
+    "verdict": "missed",
+    "detail": "79 of 79 test rows still there",
+    "basis": "convention"
+   },
+   {
+    "rule": "Test customers are left out of tickets",
+    "verdict": "missed",
+    "detail": "19 of 19 test rows still there",
+    "basis": "convention"
+   },
+   {
+    "rule": "DE means Germany",
+    "verdict": "recovered",
+    "detail": "shown as Germany",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "JP means Japan",
+    "verdict": "recovered",
+    "detail": "shown as Japan",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "UK means United Kingdom",
+    "verdict": "recovered",
+    "detail": "shown as United Kingdom",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "US means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "USA means United States",
+    "verdict": "recovered",
+    "detail": "shown as United States",
+    "basis": "outside knowledge"
+   },
+   {
+    "rule": "Line revenue in dollars, at the order month's rate",
+    "verdict": "wrong",
+    "detail": "revenue_per_item agrees on 61.7% of rows",
+    "basis": "convention"
+   },
+   {
+    "rule": "Line cost is in dollars already",
+    "verdict": "missed",
+    "detail": "no column comes close",
+    "basis": "policy"
+   },
+   {
+    "rule": "Order totals of revenue",
+    "verdict": "missed",
+    "detail": "no column comes close",
+    "basis": "convention"
+   },
+   {
+    "rule": "Order totals of cost",
+    "verdict": "missed",
+    "detail": "no column comes close",
+    "basis": "policy"
+   },
+   {
+    "rule": "Hours to close a ticket",
+    "verdict": "recovered",
+    "detail": "ticket_duration_hours agrees on 100.0% of rows",
+    "basis": "measured"
+   },
+   {
+    "rule": "Revenue counts completed orders only",
+    "verdict": "wrong",
+    "detail": "Average Revenue Per Item = 102.42, Total Revenue = 456,682.00, Profit = 456,682.00, Average Order Value = 102.42; hand-made value 444,605.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Profit is revenue minus cost on completed orders",
+    "verdict": "missed",
+    "detail": "not defined; hand-made value 251,313.04",
+    "basis": "policy"
+   },
+   {
+    "rule": "Average order value is per completed order",
+    "verdict": "wrong",
+    "detail": "Average Revenue Per Item = 102.42, Average Order Value = 102.42; hand-made value 176.99",
+    "basis": "policy"
+   }
+  ],
+  "columns": [
+   {
+    "view": "customers",
+    "column": "name",
+    "best": "name",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "country",
+    "best": "country",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "segment",
+    "best": "segment",
+    "agreement": 1.0
+   },
+   {
+    "view": "customers",
+    "column": "signed_up_on",
+    "best": "signed_up_on",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "orders",
+    "column": "units",
+    "best": "customer_id",
+    "agreement": 0.0024
+   },
+   {
+    "view": "orders",
+    "column": "revenue_usd",
+    "best": "customer_id",
+    "agreement": 0.0014
+   },
+   {
+    "view": "orders",
+    "column": "cost_usd",
+    "best": "customer_id",
+    "agreement": 0.0034
+   },
+   {
+    "view": "order_lines",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "order_date",
+    "best": "ordered_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "status",
+    "best": "status",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "channel",
+    "best": "channel",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "product",
+    "best": "product_name",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "category",
+    "best": "category",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "quantity",
+    "best": "quantity",
+    "agreement": 1.0
+   },
+   {
+    "view": "order_lines",
+    "column": "revenue_usd",
+    "best": "revenue_per_item",
+    "agreement": 0.6169
+   },
+   {
+    "view": "order_lines",
+    "column": "cost_usd",
+    "best": "customer_id",
+    "agreement": 0.0026
+   },
+   {
+    "view": "tickets",
+    "column": "customer_id",
+    "best": "customer_id",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "opened_on",
+    "best": "opened_date",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "topic",
+    "best": "topic",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "hours_to_close",
+    "best": "ticket_duration_hours",
+    "agreement": 1.0
+   },
+   {
+    "view": "tickets",
+    "column": "is_closed",
+    "best": "none",
+    "agreement": 0.0
+   }
+  ]
+ }
+]

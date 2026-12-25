@@ -1,0 +1,483 @@
+{
+ "tables": [
+  {
+   "name": "raw_accounts",
+   "rows": 80,
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 80,
+     "low": "1",
+     "high": "80",
+     "values": {}
+    },
+    {
+     "name": "company",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 80,
+     "low": "Firm 01",
+     "high": "Firm 80",
+     "values": {}
+    },
+    {
+     "name": "region",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 7,
+     "low": "MID",
+     "high": "north west",
+     "values": {
+      "Midlands": 19,
+      "South East": 13,
+      "North West": 11,
+      "SE": 11,
+      "MID": 10,
+      "NW": 10,
+      "north west": 6
+     }
+    },
+    {
+     "name": "plan",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 2,
+     "low": "basic",
+     "high": "care",
+     "values": {
+      "care": 41,
+      "basic": 39
+     }
+    },
+    {
+     "name": "internal",
+     "type": "BOOLEAN",
+     "nulls": 0,
+     "distinct": 2,
+     "low": "False",
+     "high": "True",
+     "values": {
+      "false": 76,
+      "true": 4
+     }
+    }
+   ],
+   "key": [
+    "account_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_exchange",
+   "rows": 36,
+   "columns": [
+    {
+     "name": "currency",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "CHF",
+     "high": "SEK",
+     "values": {
+      "CHF": 12,
+      "EUR": 12,
+      "SEK": 12
+     }
+    },
+    {
+     "name": "month",
+     "type": "DATE",
+     "nulls": 0,
+     "distinct": 12,
+     "low": "2026-01-01",
+     "high": "2026-12-01",
+     "values": {}
+    },
+    {
+     "name": "eur_per_unit",
+     "type": "DOUBLE",
+     "nulls": 0,
+     "distinct": 23,
+     "low": "0.0877",
+     "high": "1.079",
+     "values": {}
+    }
+   ],
+   "key": [
+    "currency",
+    "month"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_invoice_lines",
+   "rows": 593,
+   "columns": [
+    {
+     "name": "invoice_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 400,
+     "low": "1",
+     "high": "400",
+     "values": {}
+    },
+    {
+     "name": "service_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "1",
+     "high": "4",
+     "values": {}
+    },
+    {
+     "name": "hours",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 8,
+     "low": "1",
+     "high": "8",
+     "values": {}
+    },
+    {
+     "name": "rate_cents",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 12,
+     "low": "5600",
+     "high": "98000",
+     "values": {}
+    }
+   ],
+   "key": [
+    "invoice_id",
+    "service_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_invoices",
+   "rows": 440,
+   "columns": [
+    {
+     "name": "invoice_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 400,
+     "low": "1",
+     "high": "400",
+     "values": {}
+    },
+    {
+     "name": "account_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 79,
+     "low": "1",
+     "high": "80",
+     "values": {}
+    },
+    {
+     "name": "issued_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 400,
+     "low": "2026-01-01 08:52:00",
+     "high": "2026-12-26 23:59:00",
+     "values": {}
+    },
+    {
+     "name": "state",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "disputed",
+     "high": "void",
+     "values": {
+      "paid": 333,
+      "draft": 40,
+      "void": 40,
+      "disputed": 27
+     }
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "CHF",
+     "high": "SEK",
+     "values": {
+      "EUR": 177,
+      "CHF": 137,
+      "SEK": 126
+     }
+    },
+    {
+     "name": "synced_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 440,
+     "low": "2026-01-01 09:52:00",
+     "high": "2026-12-27 00:59:00",
+     "values": {}
+    }
+   ],
+   "key": [
+    "invoice_id"
+   ],
+   "duplicates": {
+    "key": "invoice_id",
+    "latest_by": "synced_at",
+    "extra_rows": 40,
+    "ids_affected": 40,
+    "also_differs": [
+     "state"
+    ],
+    "vanishing_values": {
+     "state": [
+      "draft"
+     ]
+    }
+   }
+  },
+  {
+   "name": "raw_services",
+   "rows": 4,
+   "columns": [
+    {
+     "name": "service_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "1",
+     "high": "4",
+     "values": {}
+    },
+    {
+     "name": "title",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "Boiler check",
+     "high": "Survey",
+     "values": {
+      "Boiler check": 1,
+      "Leak repair": 1,
+      "Rewiring": 1,
+      "Survey": 1
+     }
+    },
+    {
+     "name": "team",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "electrical",
+     "high": "plumbing",
+     "values": {
+      "electrical": 1,
+      "heating": 1,
+      "office": 1,
+      "plumbing": 1
+     }
+    },
+    {
+     "name": "pay_cents",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 4,
+     "low": "2800",
+     "high": "4200",
+     "values": {}
+    }
+   ],
+   "key": [
+    "service_id"
+   ],
+   "duplicates": null
+  },
+  {
+   "name": "raw_visits",
+   "rows": 150,
+   "columns": [
+    {
+     "name": "visit_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 150,
+     "low": "1",
+     "high": "150",
+     "values": {}
+    },
+    {
+     "name": "account_id",
+     "type": "INTEGER",
+     "nulls": 0,
+     "distinct": 69,
+     "low": "1",
+     "high": "80",
+     "values": {}
+    },
+    {
+     "name": "arrived_at",
+     "type": "TIMESTAMP",
+     "nulls": 0,
+     "distinct": 150,
+     "low": "2026-01-02 04:23:00",
+     "high": "2026-12-26 08:55:00",
+     "values": {}
+    },
+    {
+     "name": "left_at",
+     "type": "TIMESTAMP",
+     "nulls": 6,
+     "distinct": 144,
+     "low": "2026-01-02 12:23:00",
+     "high": "2026-12-26 12:55:00",
+     "values": {}
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR",
+     "nulls": 0,
+     "distinct": 3,
+     "low": "complaint",
+     "high": "survey",
+     "values": {
+      "complaint": 57,
+      "survey": 47,
+      "repair": 46
+     }
+    }
+   ],
+   "key": [
+    "visit_id"
+   ],
+   "duplicates": null
+  }
+ ],
+ "links": [
+  {
+   "child": "raw_invoices",
+   "parent": "raw_accounts",
+   "column": "account_id",
+   "parent_column": "account_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_visits",
+   "parent": "raw_accounts",
+   "column": "account_id",
+   "parent_column": "account_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_invoice_lines",
+   "parent": "raw_invoices",
+   "column": "invoice_id",
+   "parent_column": "invoice_id",
+   "orphans": 0
+  },
+  {
+   "child": "raw_invoice_lines",
+   "parent": "raw_services",
+   "column": "service_id",
+   "parent_column": "service_id",
+   "orphans": 0
+  }
+ ],
+ "variants": [
+  {
+   "table": "raw_accounts",
+   "column": "region",
+   "value": "SE",
+   "rows": 11,
+   "means": "South East",
+   "why": "its letters appear in order in South East"
+  },
+  {
+   "table": "raw_accounts",
+   "column": "region",
+   "value": "MID",
+   "rows": 10,
+   "means": "Midlands",
+   "why": "its letters appear in order in Midlands"
+  },
+  {
+   "table": "raw_accounts",
+   "column": "region",
+   "value": "NW",
+   "rows": 10,
+   "means": "North West",
+   "why": "its letters appear in order in North West"
+  },
+  {
+   "table": "raw_accounts",
+   "column": "region",
+   "value": "north west",
+   "rows": 6,
+   "means": "North West",
+   "why": "same letters, different case or punctuation"
+  }
+ ],
+ "rates": {
+  "table": "raw_exchange",
+  "currency": "currency",
+  "period": "month",
+  "rate": "eur_per_unit",
+  "grain": "month",
+  "base": "EUR"
+ },
+ "currencies": [
+  {
+   "table": "raw_invoices",
+   "column": "currency",
+   "currencies": {
+    "EUR": 177,
+    "CHF": 137,
+    "SEK": 126
+   },
+   "dates": [
+    "issued_at",
+    "synced_at"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "table": "raw_invoice_lines",
+   "column": "rate_cents",
+   "in_cents": true,
+   "currency_from": "raw_invoices",
+   "note": ""
+  },
+  {
+   "table": "raw_services",
+   "column": "pay_cents",
+   "in_cents": true,
+   "currency_from": "",
+   "note": ""
+  }
+ ],
+ "test_rows": [
+  {
+   "table": "raw_accounts",
+   "column": "internal",
+   "value": "true",
+   "rows": 4,
+   "why": "the flag internal is set"
+  }
+ ],
+ "time_pairs": [
+  {
+   "table": "raw_visits",
+   "start": "arrived_at",
+   "end": "left_at",
+   "open_rows": 6
+  }
+ ]
+}

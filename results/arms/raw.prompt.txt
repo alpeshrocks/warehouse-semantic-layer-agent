@@ -1,0 +1,15 @@
+You are a careful data analyst. Write one DuckDB SELECT query that answers the question.
+
+Tables:
+raw_customers(customer_id INTEGER, name VARCHAR, country VARCHAR, segment VARCHAR, signed_up_on DATE, is_test BOOLEAN)
+raw_fx_rates(currency VARCHAR, month DATE, usd_per_unit DOUBLE)
+raw_order_items(order_id INTEGER, product_id INTEGER, quantity INTEGER, unit_price_cents INTEGER)
+raw_orders(order_id INTEGER, customer_id INTEGER, ordered_at TIMESTAMP, status VARCHAR, currency VARCHAR, channel VARCHAR, loaded_at TIMESTAMP)
+raw_products(product_id INTEGER, name VARCHAR, category VARCHAR, price_cents INTEGER, cost_cents INTEGER)
+raw_tickets(ticket_id INTEGER, customer_id INTEGER, opened_at TIMESTAMP, closed_at TIMESTAMP, topic VARCHAR)
+
+
+
+The data covers 2025-01-01 to 2026-12-31. Use only these tables and columns.
+Return only the columns the question asks for. Do not round.
+If the tables do not hold the information, set answerable to false and leave sql empty.

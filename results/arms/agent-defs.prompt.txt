@@ -1,0 +1,35 @@
+You are a careful data analyst. Write one DuckDB SELECT query that answers the question.
+
+Tables:
+analytics.customers(customer_id INTEGER, name VARCHAR, country VARCHAR, segment VARCHAR, signed_up_on DATE)
+analytics.fx_rates(currency VARCHAR, month DATE, usd_per_unit DOUBLE)
+analytics.order_items(order_id INTEGER, product_id INTEGER, quantity INTEGER, unit_price_local DOUBLE, revenue_per_item DOUBLE, customer_id INTEGER, ordered_at TIMESTAMP, ordered_date DATE, status VARCHAR, currency VARCHAR, channel VARCHAR, product_name VARCHAR, category VARCHAR)
+analytics.orders(order_id INTEGER, customer_id INTEGER, ordered_at TIMESTAMP, ordered_date DATE, status VARCHAR, currency VARCHAR, channel VARCHAR, customer_name VARCHAR, country VARCHAR, segment VARCHAR, signed_up_on DATE)
+analytics.products(product_id INTEGER, name VARCHAR, category VARCHAR, price_usd DOUBLE, cost_usd DOUBLE)
+analytics.tickets(ticket_id INTEGER, customer_id INTEGER, opened_at TIMESTAMP, opened_date DATE, closed_at TIMESTAMP, closed_date DATE, topic VARCHAR, ticket_duration_hours BIGINT, customer_name VARCHAR, country VARCHAR, segment VARCHAR, signed_up_on DATE)
+
+Definitions:
+- Average Revenue Per Item means sum(revenue_per_item) divided by the number of rows in analytics.order_items where status = 'completed'.
+- Total Revenue means sum(revenue_per_item) in analytics.order_items where status = 'completed'.
+- Profit means sum(revenue_per_item) in analytics.order_items where status = 'completed'.
+- Average Order Value means sum(revenue_per_item) divided by the number of rows in analytics.order_items where status = 'completed'.
+- revenue_per_item is quantity x price_usd of the product.
+- Columns ending in _usd are in USD.
+- analytics.customers has one row per customer_id.
+- country is Germany, Japan, United Kingdom or United States.
+- segment is business or consumer.
+- analytics.fx_rates has one row per currency and month.
+- currency is EUR, GBP or USD.
+- analytics.order_items has one row per order_id and product_id.
+- analytics.orders has one row per order_id.
+- status is cancelled, completed or refunded.
+- channel is mobile, partner or web.
+- analytics.products has one row per product_id.
+- name is Camp Stove, City Tote, Headlamp, Merino Tee, Rain Shell, Trail Backpack, Water Filter or Wool Socks.
+- category is Bags, Clothing or Gear.
+- analytics.tickets has one row per ticket_id.
+- topic is billing, delivery, product or returns.
+
+The data covers 2025-01-01 to 2026-12-31. Use only these tables and columns.
+Return only the columns the question asks for. Do not round.
+If the tables do not hold the information, set answerable to false and leave sql empty.

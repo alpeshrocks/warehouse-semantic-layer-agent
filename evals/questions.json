@@ -1,0 +1,257 @@
+[
+ {
+  "id": "Q01",
+  "kind": "total",
+  "question": "What was our total revenue in 2026?",
+  "sql": "SELECT sum(revenue_usd) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2026"
+ },
+ {
+  "id": "Q02",
+  "kind": "total",
+  "question": "How many orders were completed in 2025?",
+  "sql": "SELECT count(*) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2025"
+ },
+ {
+  "id": "Q03",
+  "kind": "total",
+  "question": "How many customers do we have?",
+  "sql": "SELECT count(*) FROM analytics.customers"
+ },
+ {
+  "id": "Q04",
+  "kind": "total",
+  "question": "What is the average order value over all time?",
+  "sql": "SELECT sum(revenue_usd)/count(*) FROM analytics.orders WHERE status = 'completed'"
+ },
+ {
+  "id": "Q05",
+  "kind": "total",
+  "question": "What was our profit in 2025?",
+  "sql": "SELECT sum(revenue_usd-cost_usd) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2025"
+ },
+ {
+  "id": "Q06",
+  "kind": "total",
+  "question": "How many support tickets are still open?",
+  "sql": "SELECT count(*) FROM analytics.tickets WHERE NOT is_closed"
+ },
+ {
+  "id": "Q07",
+  "kind": "total",
+  "question": "How many orders were cancelled in 2026?",
+  "sql": "SELECT count(*) FROM analytics.orders WHERE status='cancelled' AND year(order_date)=2026"
+ },
+ {
+  "id": "Q08",
+  "kind": "total",
+  "question": "How many units of Trail Backpack did we sell on completed orders in 2026?",
+  "sql": "SELECT sum(quantity) FROM analytics.order_lines WHERE status = 'completed' AND product='Trail Backpack' AND year(order_date)=2026"
+ },
+ {
+  "id": "Q09",
+  "kind": "total",
+  "question": "What was revenue from business customers in 2026?",
+  "sql": "SELECT sum(revenue_usd) FROM analytics.orders JOIN analytics.customers USING(customer_id) WHERE status = 'completed' AND segment='business' AND year(order_date)=2026"
+ },
+ {
+  "id": "Q10",
+  "kind": "total",
+  "question": "How many customers signed up in 2026?",
+  "sql": "SELECT count(*) FROM analytics.customers WHERE year(signed_up_on)=2026"
+ },
+ {
+  "id": "Q11",
+  "kind": "breakdown",
+  "question": "Show revenue by country for all time.",
+  "sql": "SELECT country,sum(revenue_usd) FROM analytics.orders JOIN analytics.customers USING(customer_id) WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q12",
+  "kind": "breakdown",
+  "question": "Show revenue by sales channel in 2026.",
+  "sql": "SELECT channel,sum(revenue_usd) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2026 GROUP BY 1"
+ },
+ {
+  "id": "Q13",
+  "kind": "breakdown",
+  "question": "How many customers are there in each country?",
+  "sql": "SELECT country,count(*) FROM analytics.customers GROUP BY 1"
+ },
+ {
+  "id": "Q14",
+  "kind": "breakdown",
+  "question": "What is revenue by product category for all time?",
+  "sql": "SELECT category,sum(revenue_usd) FROM analytics.order_lines WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q15",
+  "kind": "breakdown",
+  "question": "Show the number of orders by status.",
+  "sql": "SELECT status,count(*) FROM analytics.orders GROUP BY 1"
+ },
+ {
+  "id": "Q16",
+  "kind": "breakdown",
+  "question": "How many tickets did we get for each topic?",
+  "sql": "SELECT topic,count(*) FROM analytics.tickets GROUP BY 1"
+ },
+ {
+  "id": "Q17",
+  "kind": "breakdown",
+  "question": "What is the average number of hours to close a ticket, by topic?",
+  "sql": "SELECT topic,avg(hours_to_close) FROM analytics.tickets WHERE is_closed GROUP BY 1"
+ },
+ {
+  "id": "Q18",
+  "kind": "breakdown",
+  "question": "Show profit by product for all time.",
+  "sql": "SELECT product,sum(revenue_usd-cost_usd) FROM analytics.order_lines WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q19",
+  "kind": "breakdown",
+  "question": "Compare average order value for consumer and business customers.",
+  "sql": "SELECT segment,sum(revenue_usd)/count(*) FROM analytics.orders JOIN analytics.customers USING(customer_id) WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q20",
+  "kind": "trend",
+  "question": "Show monthly revenue for 2026.",
+  "sql": "SELECT month(order_date),sum(revenue_usd) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2026 GROUP BY 1"
+ },
+ {
+  "id": "Q21",
+  "kind": "trend",
+  "question": "How many completed orders were there in each quarter of 2025?",
+  "sql": "SELECT quarter(order_date),count(*) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2025 GROUP BY 1",
+  "also": [
+   "SELECT date_trunc('quarter',order_date),count(*) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2025 GROUP BY 1"
+  ]
+ },
+ {
+  "id": "Q22",
+  "kind": "trend",
+  "question": "What was revenue in each year?",
+  "sql": "SELECT year(order_date),sum(revenue_usd) FROM analytics.orders WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q23",
+  "kind": "trend",
+  "question": "How many new customers signed up in each month of 2025?",
+  "sql": "SELECT month(signed_up_on),count(*) FROM analytics.customers WHERE year(signed_up_on)=2025 GROUP BY 1"
+ },
+ {
+  "id": "Q24",
+  "kind": "ranking",
+  "question": "Which three products had the highest revenue in 2026?",
+  "sql": "SELECT product FROM analytics.order_lines WHERE status = 'completed' AND year(order_date)=2026 GROUP BY 1 ORDER BY sum(revenue_usd) DESC LIMIT 3"
+ },
+ {
+  "id": "Q25",
+  "kind": "ranking",
+  "question": "Which country had the most cancelled orders?",
+  "sql": "SELECT country FROM analytics.orders JOIN analytics.customers USING(customer_id) WHERE status='cancelled' GROUP BY 1 ORDER BY count(*) DESC LIMIT 1"
+ },
+ {
+  "id": "Q26",
+  "kind": "ranking",
+  "question": "Who are our top five customers by revenue?",
+  "sql": "SELECT name FROM analytics.orders JOIN analytics.customers USING(customer_id) WHERE status = 'completed' GROUP BY 1 ORDER BY sum(revenue_usd) DESC LIMIT 5"
+ },
+ {
+  "id": "Q27",
+  "kind": "ranking",
+  "question": "Which month of 2026 had the highest revenue?",
+  "sql": "SELECT month(order_date) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2026 GROUP BY 1 ORDER BY sum(revenue_usd) DESC LIMIT 1"
+ },
+ {
+  "id": "Q28",
+  "kind": "ranking",
+  "question": "Which ticket topic takes the longest to close on average?",
+  "sql": "SELECT topic FROM analytics.tickets WHERE is_closed GROUP BY 1 ORDER BY avg(hours_to_close) DESC LIMIT 1"
+ },
+ {
+  "id": "Q29",
+  "kind": "multi_step",
+  "question": "What share of all orders was cancelled, as a fraction between 0 and 1?",
+  "sql": "SELECT avg((status='cancelled')::INT) FROM analytics.orders"
+ },
+ {
+  "id": "Q30",
+  "kind": "multi_step",
+  "question": "By what percentage did revenue grow from 2025 to 2026?",
+  "sql": "SELECT 100*(sum(revenue_usd) FILTER(year(order_date)=2026)/sum(revenue_usd) FILTER(year(order_date)=2025)-1) FROM analytics.orders WHERE status = 'completed'"
+ },
+ {
+  "id": "Q31",
+  "kind": "multi_step",
+  "question": "How many customers have placed at least five completed orders?",
+  "sql": "SELECT count(*) FROM (SELECT customer_id FROM analytics.orders WHERE status = 'completed' GROUP BY 1 HAVING count(*)>=5)"
+ },
+ {
+  "id": "Q32",
+  "kind": "multi_step",
+  "question": "How many customers have never placed an order?",
+  "sql": "SELECT count(*) FROM analytics.customers WHERE customer_id NOT IN (SELECT customer_id FROM analytics.orders)"
+ },
+ {
+  "id": "Q33",
+  "kind": "multi_step",
+  "question": "What fraction of completed-order revenue came from the mobile channel in 2026?",
+  "sql": "SELECT sum(revenue_usd) FILTER(channel='mobile')/sum(revenue_usd) FROM analytics.orders WHERE status = 'completed' AND year(order_date)=2026"
+ },
+ {
+  "id": "Q34",
+  "kind": "multi_step",
+  "question": "How many customers opened a ticket and also had a refunded order?",
+  "sql": "SELECT count(DISTINCT customer_id) FROM analytics.tickets WHERE customer_id IN (SELECT customer_id FROM analytics.orders WHERE status='refunded')"
+ },
+ {
+  "id": "Q35",
+  "kind": "multi_step",
+  "question": "What is the average number of units per completed order?",
+  "sql": "SELECT avg(units) FROM analytics.orders WHERE status = 'completed'"
+ },
+ {
+  "id": "Q36",
+  "kind": "multi_step",
+  "question": "What is the profit margin for each category, as a fraction of revenue?",
+  "sql": "SELECT category,sum(revenue_usd-cost_usd)/sum(revenue_usd) FROM analytics.order_lines WHERE status = 'completed' GROUP BY 1"
+ },
+ {
+  "id": "Q37",
+  "kind": "unanswerable",
+  "question": "What is our employee turnover rate?",
+  "sql": null
+ },
+ {
+  "id": "Q38",
+  "kind": "unanswerable",
+  "question": "How much did we spend on advertising in 2026?",
+  "sql": null
+ },
+ {
+  "id": "Q39",
+  "kind": "unanswerable",
+  "question": "What is the average star rating of the Rain Shell?",
+  "sql": null
+ },
+ {
+  "id": "Q40",
+  "kind": "unanswerable",
+  "question": "How many units of Headlamp are in stock right now?",
+  "sql": null
+ },
+ {
+  "id": "Q41",
+  "kind": "unanswerable",
+  "question": "Which delivery company is the slowest?",
+  "sql": null
+ },
+ {
+  "id": "Q42",
+  "kind": "unanswerable",
+  "question": "What will revenue be in 2028?",
+  "sql": null
+ }
+]
