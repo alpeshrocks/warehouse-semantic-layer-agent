@@ -1,4 +1,4 @@
-# semantic-layer-builder
+# warehouse-semantic-layer-agent
 
 Profiles a messy warehouse, lets a small local model propose the cleaning rules as a filled-in form, compiles them into DuckDB views, checks the views, and writes a review page a person can approve line by line.
 
